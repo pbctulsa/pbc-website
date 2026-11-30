@@ -34,7 +34,7 @@ export const christmasEvents = [
     venue: 'Southwood Baptist Church',
     address: '4020 S 102nd E Ave., Tulsa, OK',
     notice: '',
-    description: 'Come together in faith, joy and love as we celebrate the coming of our Savior. Host: Gl. Lun.',
+    description: 'Peniel Baptist Church and Kuki Worship Service - Tulsa invite you to come together in faith, joy and love as we celebrate the coming of our Savior. Host: Gl. Lun.',
     program: [
       'Praise and Worship',
       'Lemna Thusei — Pa Seilal, Chairman KWS',
