@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, signal } from '@angular/core';
+import { upcomingChristmasEvents } from './christmas-events';
 import { RouterLink } from '@angular/router';
 import { missionOutreach } from './event-data';
 
@@ -18,6 +19,25 @@ import { missionOutreach } from './event-data';
     <section class="page-section" aria-labelledby="upcoming-title">
       <div class="section-inner">
         <h2 id="upcoming-title">Upcoming events</h2>
+        @for (christmas of christmasEvents(); track christmas.id) {
+          <article class="event-card" [id]="christmas.id" style="margin-bottom: 1.5rem; scroll-margin-top: 7rem">
+            <div class="date-block" aria-hidden="true"><span>DEC</span><strong>{{ christmas.id === 'christmas-thangkou' ? '6' : '12' }}</strong></div>
+            <div class="card-copy">
+              <p class="eyebrow">{{ christmas.theme }}</p>
+              <h3>{{ christmas.title }}</h3>
+              <p><strong>{{ christmas.date }} · {{ christmas.time }}</strong></p>
+              <p>{{ christmas.venue }} · {{ christmas.address }}</p>
+              @if (christmas.notice) { <p style="color: var(--color-red-700); font-weight: 800">{{ christmas.notice }}</p> }
+              <p>{{ christmas.description }}</p>
+              <details open>
+                <summary>Event program</summary>
+                <ol>
+                  @for (item of christmas.program; track item) { <li>{{ item }}</li> }
+                </ol>
+              </details>
+            </div>
+          </article>
+        }
         @if (upcoming) {
           <article class="event-card">
             <div class="date-block" aria-hidden="true"><span>NOV</span><strong>7</strong><span>SATURDAY</span></div>
@@ -30,7 +50,7 @@ import { missionOutreach } from './event-data';
               <a class="button-link" routerLink="/events/mission-outreach">View event details</a>
             </div>
           </article>
-        } @else {
+        } @else if (!christmasEvents().length) {
           <p>There are no upcoming events listed right now. Check back for our next gathering.</p>
           <a routerLink="/contact">Contact the church</a>
         }
@@ -43,7 +63,10 @@ import { missionOutreach } from './event-data';
     </section>
   `
 })
-export class EventsComponent {
+export class EventsComponent implements OnDestroy {
+  protected readonly christmasEvents = signal(upcomingChristmasEvents());
+  private readonly timer = setInterval(() => this.christmasEvents.set(upcomingChristmasEvents()), 1000);
+  ngOnDestroy(): void { clearInterval(this.timer); }
   protected readonly event = missionOutreach;
   protected readonly upcoming = Date.now() < Date.parse(missionOutreach.end);
 }
