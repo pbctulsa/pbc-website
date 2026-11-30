@@ -23,6 +23,7 @@ import { missionOutreach } from './event-data';
           <article class="event-card" [id]="christmas.id" style="margin-bottom: 1.5rem; scroll-margin-top: 7rem">
             <div class="date-block" aria-hidden="true"><span>DEC</span><strong>{{ christmas.id === 'christmas-thangkou' ? '6' : '12' }}</strong></div>
             <div class="card-copy">
+              <img [src]="christmas.id === 'christmas-thangkou' ? '/images/christmas-thangkou.png' : '/images/joint-christmas-carol-fellowship.png'" [alt]="christmas.title" style="display:block; width:100%; height:auto; border-radius:.4rem; margin-bottom:1rem" loading="lazy">
               <p class="eyebrow">{{ christmas.theme }}</p>
               <h3>{{ christmas.title }}</h3>
               <p><strong>{{ christmas.date }} · {{ christmas.time }}</strong></p>
