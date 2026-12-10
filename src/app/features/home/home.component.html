@@ -37,6 +37,28 @@
   </div>
 </section>
 
+<section class="page-section songbook-promo" aria-labelledby="songbook-promo-title">
+  <div class="section-inner songbook-promo-grid">
+    <div>
+      <p class="eyebrow">{{ t('home.songbookAvailable') }}</p>
+      <h2 id="songbook-promo-title">PBC Songbook App</h2>
+      <p class="songbook-promo-copy">{{ t('home.songbookAppCopy') }}</p>
+      <div class="media-links">
+        <a class="button-link" href="https://apps.apple.com/us/app/pbcsongbook/id6811533369">{{ t('home.songbookDownload') }}</a>
+        <a class="button-link secondary" routerLink="/songbook">{{ t('home.songbookWeb') }}</a>
+      </div>
+      <a class="connect-link" routerLink="/songbookapp">{{ t('home.songbookAbout') }}</a>
+    </div>
+
+    <div class="songbook-promo-screens">
+      <img src="images/pbc-songbook-browse.webp" width="554" height="1200" loading="lazy"
+        [alt]="t('home.songbookBrowseAlt')">
+      <img src="images/pbc-songbook-lyrics.webp" width="554" height="1200" loading="lazy"
+        [alt]="t('home.songbookLyricsAlt')">
+    </div>
+  </div>
+</section>
+
 <section class="page-section latest-video">
   <div class="section-inner video-grid">
     <div>
