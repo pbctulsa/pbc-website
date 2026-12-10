@@ -84,76 +84,20 @@ h1 {
   text-underline-offset: 0.25rem;
 }
 
-.app-preview {
-  transform: rotate(1.5deg);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 1.5rem;
-  padding: 1.15rem;
-  background: #f8fafc;
-  box-shadow: 0 30px 70px rgba(1, 12, 26, 0.4);
-  color: var(--color-ink);
-}
-
-.preview-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 0.35rem 1rem;
-  color: var(--color-blue-900);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.book-mark {
+.app-screenshots {
   display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  place-items: center;
-  border-radius: 0.45rem;
-  background: var(--color-blue-900);
-  color: var(--color-white);
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1rem);
+  width: min(100%, 29rem);
+  justify-self: center;
 }
 
-.search-preview {
-  border: 1px solid #d8e0eb;
-  border-radius: 0.55rem;
-  padding: 0.8rem 0.9rem;
-  background: var(--color-white);
-  color: #7b8797;
-  font-size: 0.9rem;
-}
-
-.song-row {
-  display: grid;
-  margin-top: 0.75rem;
-  border: 1px solid #e1e6ee;
-  border-radius: 0.65rem;
-  padding: 1rem;
-  background: var(--color-white);
-}
-
-.song-row span {
-  color: var(--color-red-700);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.song-row strong {
-  margin-top: 0.18rem;
-  color: var(--color-blue-900);
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-}
-
-.song-row small {
-  margin-top: 0.45rem;
-  color: var(--color-muted);
+.app-screenshots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(0.65rem, 2vw, 1.2rem);
+  box-shadow: 0 18px 45px rgba(1, 12, 26, 0.38);
 }
 
 .app-details {
@@ -251,10 +195,6 @@ h1 {
 
   .app-label {
     margin-bottom: 2rem;
-  }
-
-  .app-preview {
-    transform: none;
   }
 
   .feature-grid article + article {
