@@ -1,4 +1,55 @@
-<app-christmas-events />
+<section class="christmas" aria-labelledby="christmas-title">
+  <div class="christmas-inner">
+    <div class="christmas-copy">
+      <p class="christmas-kicker">Peniel Baptist Church · Christmas &amp; New Year</p>
+      <h1 id="christmas-title">Christmas &amp; New Year Celebration</h1>
+      <p class="christmas-scripture">&ldquo;For unto us a child is born&hellip;&rdquo; <span>Isaiah 9:6</span></p>
+
+      <div class="christmas-details" aria-label="Christmas and New Year event details">
+        <div>
+          <span>Christmas</span>
+          <strong>December 24&ndash;25, 2026</strong>
+          <small>Christmas Eve worship Thu 6:30 PM</small>
+        </div>
+        <div>
+          <span>New Year</span>
+          <strong>December 31 &ndash; January 1</strong>
+          <small>Midnight service Thu 8:30 PM</small>
+        </div>
+        <div>
+          <span>Location</span>
+          <strong>Peniel Baptist Church</strong>
+          <small>2140 S. 67th East Ave, Tulsa, OK 74129</small>
+        </div>
+      </div>
+
+      <p class="christmas-welcome">All are welcome. Join us for worship, feasts, and lenkhom as we celebrate the birth of Christ and welcome the New Year together!</p>
+      <div class="christmas-actions">
+        <a class="button-link christmas-primary" routerLink="/christmas">View full program</a>
+        <a
+          class="button-link christmas-secondary"
+          href="https://www.google.com/maps/dir/?api=1&amp;destination=2140+S+67th+East+Ave,+Tulsa,+OK+74129"
+          target="_blank"
+          rel="noreferrer"
+        >Get directions</a>
+        <a class="button-link christmas-secondary" [href]="church.links.youtube" target="_blank" rel="noreferrer">Watch live on YouTube</a>
+      </div>
+    </div>
+
+    <a
+      class="christmas-poster"
+      routerLink="/christmas"
+      aria-label="View the Christmas and New Year Celebration program"
+    >
+      <span class="christmas-poster-star" aria-hidden="true">&#10022;</span>
+      <span class="christmas-poster-church">Peniel Baptist Church</span>
+      <span class="christmas-poster-title">Christmas<br>&amp; New Year<br>Celebration</span>
+      <span class="christmas-poster-verse">&ldquo;For unto us a child is born&hellip;&rdquo;<br><strong>Isaiah 9:6</strong></span>
+      <span class="christmas-poster-dates">December 24&ndash;25, 2026<br>December 31, 2026 &ndash; January 1, 2027</span>
+      <span class="christmas-poster-foot">Merry Christmas &amp; Happy New Year!</span>
+    </a>
+  </div>
+</section>
 
 <section class="hero">
   <div class="hero-background" aria-hidden="true">
@@ -12,7 +63,7 @@
 
   <div class="hero-inner">
     <p class="eyebrow">{{ t('home.welcome') }}</p>
-    <h1>{{ church.name }}</h1>
+    <h2>{{ church.name }}</h2>
     <p>
       {{ t('home.motto') }}
     </p>
@@ -33,28 +84,6 @@
         <span>{{ t('home.wednesdayBibleStudy') }}</span>
         <strong>6:30 PM</strong>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="page-section songbook-promo" aria-labelledby="songbook-promo-title">
-  <div class="section-inner songbook-promo-grid">
-    <div>
-      <p class="eyebrow">{{ t('home.songbookAvailable') }}</p>
-      <h2 id="songbook-promo-title">PBC Songbook App</h2>
-      <p class="songbook-promo-copy">{{ t('home.songbookAppCopy') }}</p>
-      <div class="media-links">
-        <a class="button-link" href="https://apps.apple.com/us/app/pbcsongbook/id6811533369">{{ t('home.songbookDownload') }}</a>
-        <a class="button-link secondary" routerLink="/songbook">{{ t('home.songbookWeb') }}</a>
-      </div>
-      <a class="connect-link" routerLink="/songbookapp">{{ t('home.songbookAbout') }}</a>
-    </div>
-
-    <div class="songbook-promo-screens">
-      <img src="images/pbc-songbook-browse.webp" width="554" height="1200" loading="lazy"
-        [alt]="t('home.songbookBrowseAlt')">
-      <img src="images/pbc-songbook-lyrics.webp" width="554" height="1200" loading="lazy"
-        [alt]="t('home.songbookLyricsAlt')">
     </div>
   </div>
 </section>
