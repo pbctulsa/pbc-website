@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { ChristmasEventsComponent } from '../events/christmas-events.component';
 import { NgFor } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -9,7 +8,7 @@ import { LanguageService, TranslationKey } from '@services/language.service';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [NgFor, RouterLink, ChristmasEventsComponent],
+  imports: [NgFor, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

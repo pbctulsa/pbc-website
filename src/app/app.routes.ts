@@ -2,6 +2,16 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: 'events',
+    loadComponent: () => import('./features/events/events.component').then(m => m.EventsComponent),
+    title: 'Upcoming Events | PBC'
+  },
+  {
+    path: 'events/mission-outreach',
+    loadComponent: () => import('./features/events/outreach.component').then(m => m.OutreachComponent),
+    title: 'Mission Outreach — Free Lunch & Clothes | PBC'
+  },
+  {
     path: '',
     loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
     title: 'Home | PBC'
@@ -13,18 +23,13 @@ export const routes: Routes = [
   },
   {
     path: 'jubilee',
-    loadComponent: () => import('./features/jubilee/jubilee.component').then((m) => m.JubileeComponent),
-    title: '25th Anniversary Jubilee | PBC'
+    redirectTo: '',
+    pathMatch: 'full'
   },
   {
     path: 'songbook',
     loadComponent: () => import('./features/songbook/songbook.component').then((m) => m.SongbookComponent),
     title: 'Songbook | PBC'
-  },
-  {
-    path: 'songbookapp/privacy',
-    loadComponent: () => import('./features/songbook/songbook-privacy.component').then((m) => m.SongbookPrivacyComponent),
-    title: 'PBC Songbook Privacy Policy | PBC'
   },
   {
     path: 'songbook/privacy',
@@ -85,6 +90,26 @@ export const routes: Routes = [
     path: 'contact',
     loadComponent: () => import('./features/contact/contact.component').then((m) => m.ContactComponent),
     title: 'Contact | PBC'
+  },
+  {
+    path: 'privacy',
+    redirectTo: 'songbookapp/privacy',
+    pathMatch: 'full'
+  },
+  {
+    path: 'songbookapp',
+    loadComponent: () => import('./features/songbook-app/songbook-app.component').then((m) => m.SongbookAppComponent),
+    title: 'PBC Songbook App'
+  },
+  {
+    path: 'songbookapp/privacy',
+    loadComponent: () => import('./features/privacy/privacy.component').then((m) => m.PrivacyComponent),
+    title: 'Privacy Policy | PBC Songbook App'
+  },
+  {
+    path: 'bibleapp/privacy',
+    loadComponent: () => import('./features/bible-app-privacy/bible-app-privacy.component').then((m) => m.BibleAppPrivacyComponent),
+    title: 'Privacy Policy | PBC Thadou Kuki Bible'
   },
   {
     path: 'sermons',
